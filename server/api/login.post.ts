@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
   const cfg = useRuntimeConfig(event)
   const body = await readBody<{ password?: string }>(event)
 
-  if (!checkPassword(body?.password, cfg.galleryPassword)) {
+  if (!checkPassword(body?.password?.trim(), cfg.galleryPassword)) {
     // kleine Verzögerung gegen Brute-Force
     await new Promise((r) => setTimeout(r, 500))
     throw createError({ statusCode: 401, statusMessage: 'Falsches Passwort' })

@@ -29,6 +29,9 @@ async function submit() {
       <input
         v-model="password"
         type="password"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
         placeholder="Passwort"
         autofocus
         class="w-full rounded-lg border border-line bg-ink-soft px-4 py-3 text-center text-sm outline-none transition focus:border-neutral-500"

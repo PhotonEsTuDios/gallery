@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
 export const COOKIE_NAME = 'photon_gallery'
-const MAX_AGE_DAYS = 30
+const MAX_AGE_DAYS = 365
 
 function sign(payload: string, secret: string): string {
   return createHmac('sha256', secret).update(payload).digest('base64url')
